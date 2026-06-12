@@ -13,6 +13,14 @@ The one check that catches it: delay your fills by 0, 1, 2, 3 bars and watch the
 Sharpe. A real edge decays **smoothly**. A leak **falls off a cliff** the moment
 it can no longer trade on the signal bar itself.
 
+![Delay-scan signature: an honest edge bends, a leak falls off a cliff](proof_delay_scan.png)
+
+The chart above is real output from `python backtest_smell_test.py`: left, an
+honest momentum strategy (Sharpe bends gently, 1.23 → 1.36 → 1.11). Right, the
+*same idea* with one leaked line — same-bar Sharpe is an absurd 20.66, then it
+collapses to −0.17 the instant you delay execution by one bar. You'd never catch
+that 20.66 by eye, because the leak made every metric look *better*.
+
 ## Usage
 
 ```bash
